@@ -1,0 +1,56 @@
+/* iOS 26+ blurs the top ~105px of Home Screen apps. #edge is an invisible fixed strip that makes iOS paint a plain
+   status bar instead. Icons added while the page still asked for a black-translucent status bar keep the blur (and are
+   the only ones with a top inset), so there the header starts below it. */
+:root{--top:env(safe-area-inset-top)}
+@supports (anchor-name:--a){@media (display-mode:standalone){:root{--top:calc(env(safe-area-inset-top) + min(env(safe-area-inset-top),40px))}}}
+#edge{position:fixed;top:0;left:0;right:0;height:12px;z-index:40;pointer-events:none;background-color:var(--bg);-webkit-background-clip:text;background-clip:text}
+:root{--bg:#12352f;--deep:#0b2420;--cell:#20504a;--line:#3a766c;--text:#f3f6ea;--soft:#b9d0c4;--sun:#ffd24a;--ink:#1c2a14;
+--black:#16211d;--red:#c0201c;--cw:48px;--ch:68px}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);overscroll-behavior:none}
+body{font:500 17px/1.4 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{height:100dvh;display:flex;flex-direction:column;gap:8px;max-width:760px;margin:auto;
+padding:calc(var(--top) + 6px) 6px calc(max(env(safe-area-inset-bottom),6px) + 2px)}
+header{display:flex;gap:8px;align-items:stretch;flex:none}
+.stat{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;background:var(--deep)}
+.stat span{color:var(--soft)}
+.stat b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+#menuBtn{width:50px;min-height:50px;border:0;border-radius:14px;background:var(--deep);display:grid;place-items:center;flex:none;padding:0}
+#table{position:relative;flex:1;min-height:0;touch-action:none}
+.spot,.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.13);padding:0;border:0;touch-action:none}
+.spot{background:var(--deep);border:2px solid var(--line);color:var(--line);display:grid;place-items:center}
+.spot svg{width:52%;fill:currentColor}
+.card{background:#fffdf4;color:var(--black);box-shadow:0 0 0 1px #0b242066,0 1px 3px #0005;font-weight:800;line-height:1;text-align:left;will-change:transform}
+.card.red{color:var(--red)}
+.card svg{position:absolute;fill:currentColor}
+.card b{position:absolute;left:7%;top:calc(var(--cw)*.06);font-size:calc(var(--cw)*.47);letter-spacing:-.04em}
+.card .ten{letter-spacing:-.07em;left:4%}
+.card .s{right:7%;top:calc(var(--cw)*.1);width:34%}
+.card .l{left:24%;bottom:7%;width:52%}
+.glow{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--sun)!important}
+.lift{box-shadow:0 10px 22px #0009!important}
+#status{flex:none;min-height:46px;padding:0 10px;display:grid;place-items:center;text-align:center;line-height:1.3}
+footer{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+footer button,.btn{min-height:54px;border:0;border-radius:14px;background:var(--cell);padding:0 4px;font-size:17px;font-weight:600}
+.primary{background:var(--sun)!important;color:var(--ink)!important;font-weight:800!important;font-size:19px!important}
+button:disabled{opacity:.42}
+#party{position:fixed;inset:0;width:100%;height:100%;z-index:60}
+dialog{border:0;border-radius:22px;padding:20px;width:min(94vw,440px);max-height:86dvh;overflow:auto;background:#f3f6ea;color:#17342e;overscroll-behavior:contain}
+dialog::backdrop{background:#061512cc}
+dialog h2{margin:0 0 10px;font-size:25px;line-height:1.2}
+dialog p{margin:0 0 12px}
+dialog .btn{display:block;width:100%;margin-top:9px;background:#d6e3d6;font-size:18px;padding:12px}
+dialog .label{font-weight:600;margin:12px 0 4px}
+dialog :focus-visible{outline-color:#17342e}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:8px}
+.seg button{min-height:52px;border:2px solid #7d9c8f;border-radius:12px;background:#fff;font-weight:600;padding:4px}
+.seg button[aria-pressed=true]{background:#17342e;color:#fff;border-color:#17342e}
+.field{display:block;width:100%;min-height:52px;border:2px solid #7d9c8f;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:20px;font-weight:600;padding:4px 14px;margin-bottom:8px;-webkit-user-select:text;user-select:text}
+.note{font-size:15px;color:#456359}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #c5d5c8}
+@media (prefers-reduced-motion:no-preference){.card.move{transition:transform .2s ease-out}.nope{animation:nope .3s}@keyframes nope{25%{translate:-5px}75%{translate:5px}}}
+@media (max-height:620px){#status{min-height:40px;font-size:15px}#app{gap:5px}}
